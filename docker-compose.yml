@@ -6,9 +6,9 @@ services:
     env_file:
       - .env
     environment:
-      PORT: 3000
+      PORT: ${PORT}
     ports:
-      - "3000:3000"
+      - "${PORT}:${PORT}"
     volumes:
       - datos_visitas:/app/data
     networks:
