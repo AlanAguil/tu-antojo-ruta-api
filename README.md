@@ -1,14 +1,31 @@
 # TuAntojo Ruta API
 
-API REST ligera para la PWA `tu-antojo-ruta`. Usa solo módulos nativos de Node.js (sin dependencias) y guarda las visitas en `data/visitas.json`.
+API REST ligera para la PWA `tu-antojo-ruta`. Usa Express y guarda las visitas en `data/visitas.json`.
 
 ## Uso
 
 ```bash
-npm start
+npm install
+cp .env.example .env
+npm run dev
 ```
 
-Variable opcional: `PORT` (por defecto 3000).
+Variables de `.env`:
+
+| Variable | Uso |
+| --- | --- |
+| `PORT` | Puerto del API (por defecto 3000) |
+| `CORS_ORIGIN` | Origen permitido (por defecto `*`) |
+| `LIMITE_CUERPO` | Tamaño máximo del JSON (por defecto `8mb`) |
+| `DOMINIO` | Dominio de DuckDNS, lo usa Caddy en Docker |
+
+## Docker
+
+```bash
+docker compose up -d --build
+```
+
+Levanta el API y Caddy, que publica el dominio de `DOMINIO` con HTTPS en los puertos 80 y 443. Las visitas quedan en el volumen `datos-visitas`.
 
 ## Rutas
 
@@ -32,4 +49,4 @@ Todas las respuestas incluyen CORS abierto.
 
 ## Despliegue
 
-Requiere un servidor con Node.js 18 o superior y HTTPS (por ejemplo, un proxy inverso con Nginx o Caddy delante del dominio de DuckDNS). La PWA se sirve por HTTPS en GitHub Pages, así que el API también debe usar HTTPS para evitar contenido mixto.
+Requiere un servidor con Docker y el dominio de DuckDNS apuntando a su IP, con los puertos 80 y 443 abiertos. La PWA se sirve por HTTPS en GitHub Pages, así que el API también debe usar HTTPS.

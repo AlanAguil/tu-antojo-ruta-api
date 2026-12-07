@@ -1,42 +1,26 @@
-const http = require('http');
+const express = require('express');
 const almacen = require('./almacen');
 
 const PUERTO = process.env.PORT || 3000;
-const LIMITE_CUERPO = 8 * 1024 * 1024;
+const ORIGENES_PERMITIDOS = process.env.CORS_ORIGIN || '*';
+const LIMITE_CUERPO = process.env.LIMITE_CUERPO || '8mb';
+
+const app = express();
 
 let ocupadoGuardando = Promise.resolve();
 
-function enviarJSON(respuesta, codigo, datos) {
-    const texto = JSON.stringify(datos);
-    respuesta.writeHead(codigo, {
-        'Content-Type': 'application/json; charset=utf-8',
-        'Access-Control-Allow-Origin': '*',
-        'Access-Control-Allow-Methods': 'GET, POST, OPTIONS',
-        'Access-Control-Allow-Headers': 'Content-Type'
-    });
-    respuesta.end(texto);
-}
+app.use((peticion, respuesta, siguiente) => {
+    respuesta.set('Access-Control-Allow-Origin', ORIGENES_PERMITIDOS);
+    respuesta.set('Access-Control-Allow-Methods', 'GET, POST, OPTIONS');
+    respuesta.set('Access-Control-Allow-Headers', 'Content-Type');
+    if (peticion.method === 'OPTIONS') {
+        respuesta.sendStatus(204);
+        return;
+    }
+    siguiente();
+});
 
-function leerCuerpo(peticion) {
-    return new Promise((resolve, reject) => {
-        let texto = '';
-        peticion.on('data', (trozo) => {
-            texto += trozo;
-            if (texto.length > LIMITE_CUERPO) {
-                reject(new Error('Cuerpo demasiado grande'));
-                peticion.destroy();
-            }
-        });
-        peticion.on('end', () => {
-            try {
-                resolve(JSON.parse(texto));
-            } catch (error) {
-                reject(new Error('JSON inválido'));
-            }
-        });
-        peticion.on('error', reject);
-    });
-}
+app.use(express.json({ limit: LIMITE_CUERPO }));
 
 function validarVisita(visita) {
     if (!visita || typeof visita !== 'object') {
@@ -63,67 +47,51 @@ function registrarVisita(visita) {
     });
 }
 
-function atenderPostVisitas(peticion, respuesta) {
-    leerCuerpo(peticion)
-        .then((visita) => {
-            const problema = validarVisita(visita);
-            if (problema) {
-                enviarJSON(respuesta, 400, { error: problema });
-                return null;
-            }
-            ocupadoGuardando = ocupadoGuardando.then(() => registrarVisita(visita));
-            return ocupadoGuardando.then((resultado) => {
-                const codigo = resultado.duplicado ? 200 : 201;
-                enviarJSON(respuesta, codigo, {
-                    folioLocal: resultado.visita.folioLocal,
-                    duplicado: resultado.duplicado
-                });
-            });
-        })
-        .catch((error) => {
-            ocupadoGuardando = Promise.resolve();
-            enviarJSON(respuesta, 400, { error: error.message });
-        });
-}
-
-function atenderGet(respuesta, obtener) {
-    obtener()
-        .then((datos) => enviarJSON(respuesta, 200, datos))
-        .catch((error) => enviarJSON(respuesta, 500, { error: error.message }));
-}
-
-const servidor = http.createServer((peticion, respuesta) => {
-    const ruta = peticion.url.split('?')[0];
-
-    if (peticion.method === 'OPTIONS') {
-        enviarJSON(respuesta, 204, {});
-        return;
-    }
-
-    if (peticion.method === 'GET' && ruta === '/') {
-        enviarJSON(respuesta, 200, { servicio: 'tu-antojo-ruta-api', estado: 'activo' });
-        return;
-    }
-    if (peticion.method === 'GET' && ruta === '/establecimientos') {
-        atenderGet(respuesta, almacen.obtenerEstablecimientos);
-        return;
-    }
-    if (peticion.method === 'GET' && ruta === '/productos') {
-        atenderGet(respuesta, almacen.obtenerProductos);
-        return;
-    }
-    if (peticion.method === 'GET' && ruta === '/visitas') {
-        atenderGet(respuesta, almacen.obtenerVisitas);
-        return;
-    }
-    if (peticion.method === 'POST' && ruta === '/visitas') {
-        atenderPostVisitas(peticion, respuesta);
-        return;
-    }
-
-    enviarJSON(respuesta, 404, { error: 'Ruta no encontrada' });
+app.get('/', (peticion, respuesta) => {
+    respuesta.json({ servicio: 'tu-antojo-ruta-api', estado: 'activo' });
 });
 
-servidor.listen(PUERTO, () => {
+app.get('/establecimientos', (peticion, respuesta, siguiente) => {
+    almacen.obtenerEstablecimientos().then((datos) => respuesta.json(datos)).catch(siguiente);
+});
+
+app.get('/productos', (peticion, respuesta, siguiente) => {
+    almacen.obtenerProductos().then((datos) => respuesta.json(datos)).catch(siguiente);
+});
+
+app.get('/visitas', (peticion, respuesta, siguiente) => {
+    almacen.obtenerVisitas().then((datos) => respuesta.json(datos)).catch(siguiente);
+});
+
+app.post('/visitas', (peticion, respuesta, siguiente) => {
+    const visita = peticion.body;
+    const problema = validarVisita(visita);
+    if (problema) {
+        respuesta.status(400).json({ error: problema });
+        return;
+    }
+    ocupadoGuardando = ocupadoGuardando
+        .catch(() => null)
+        .then(() => registrarVisita(visita));
+    ocupadoGuardando
+        .then((resultado) => {
+            respuesta.status(resultado.duplicado ? 200 : 201).json({
+                folioLocal: resultado.visita.folioLocal,
+                duplicado: resultado.duplicado
+            });
+        })
+        .catch(siguiente);
+});
+
+app.use((peticion, respuesta) => {
+    respuesta.status(404).json({ error: 'Ruta no encontrada' });
+});
+
+app.use((error, peticion, respuesta, siguiente) => {
+    const codigo = error.status || error.statusCode || 500;
+    respuesta.status(codigo).json({ error: codigo === 500 ? 'Error interno' : error.message });
+});
+
+app.listen(PUERTO, () => {
     console.log('API escuchando en el puerto ' + PUERTO);
 });
