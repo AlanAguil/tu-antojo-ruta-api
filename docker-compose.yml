@@ -1,29 +1,4 @@
 services:
-  traefik:
-    image: traefik:v3.1
-    container_name: tuantojo-traefik
-    restart: unless-stopped
-    command:
-      - --providers.docker=true
-      - --providers.docker.exposedbydefault=false
-      - --providers.docker.network=tuantojo_red
-      - --entrypoints.web.address=:80
-      - --entrypoints.websecure.address=:443
-      - --entrypoints.web.http.redirections.entrypoint.to=websecure
-      - --entrypoints.web.http.redirections.entrypoint.scheme=https
-      - --certificatesresolvers.duckdns.acme.httpchallenge=true
-      - --certificatesresolvers.duckdns.acme.httpchallenge.entrypoint=web
-      - --certificatesresolvers.duckdns.acme.email=${ACME_EMAIL}
-      - --certificatesresolvers.duckdns.acme.storage=/letsencrypt/acme.json
-    ports:
-      - "80:80"
-      - "443:443"
-    volumes:
-      - /var/run/docker.sock:/var/run/docker.sock:ro
-      - letsencrypt:/letsencrypt
-    networks:
-      - tuantojo_red
-
   api:
     build: .
     container_name: tuantojo-api
@@ -32,20 +7,16 @@ services:
       - .env
     environment:
       PORT: 3000
+    ports:
+      - "3000:3000"
     volumes:
       - datos_visitas:/app/data
-    labels:
-      - traefik.enable=true
-      - traefik.http.routers.tuantojo-api.rule=Host(`${DOMINIO}`)
-      - traefik.http.routers.tuantojo-api.entrypoints=websecure
-      - traefik.http.routers.tuantojo-api.tls.certresolver=duckdns
-      - traefik.http.services.tuantojo-api.loadbalancer.server.port=3000
     networks:
-      - tuantojo_red
+      - local_network
 
 volumes:
   datos_visitas:
-  letsencrypt:
 
 networks:
-  tuantojo_red:
+  local_network:
+    external: true

@@ -17,8 +17,6 @@ Variables de `.env`:
 | `PORT` | Puerto del API (por defecto 3000) |
 | `CORS_ORIGIN` | Origen permitido (por defecto `*`) |
 | `LIMITE_CUERPO` | Tamaño máximo del JSON (por defecto `8mb`) |
-| `DOMINIO` | Dominio de DuckDNS, lo usa Traefik en Docker |
-| `ACME_EMAIL` | Correo para el certificado de Let's Encrypt |
 
 ## Docker
 
@@ -26,7 +24,7 @@ Variables de `.env`:
 docker compose up -d --build
 ```
 
-Levanta el API y Traefik, que publica el dominio de `DOMINIO` con HTTPS (Let's Encrypt) en los puertos 80 y 443. Las visitas quedan en el volumen `datos-visitas`.
+Levanta solo el API en el puerto 3000, dentro de la red externa `local_network`. El dominio y el HTTPS los resuelve el PaaS. Las visitas quedan en el volumen `datos_visitas`.
 
 ## Rutas
 
@@ -52,4 +50,4 @@ Todas las respuestas incluyen CORS abierto.
 
 ## Despliegue
 
-Requiere un servidor con Docker y el dominio de DuckDNS apuntando a su IP, con los puertos 80 y 443 abiertos. La PWA se sirve por HTTPS en GitHub Pages, así que el API también debe usar HTTPS.
+El PaaS apunta el dominio de DuckDNS al contenedor (puerto 3000) y entrega HTTPS. La PWA se sirve por HTTPS en GitHub Pages, así que el API también debe usar HTTPS. Falta definir `CORS_ORIGIN` en el `.env` del PaaS con el origen de la PWA.
