@@ -1,6 +1,6 @@
 # TuAntojo Ruta API
 
-API REST ligera para la PWA `tu-antojo-ruta`. Usa Express y guarda las visitas en `data/visitas.json`.
+API REST ligera para la PWA `tu-antojo-ruta`. Usa Express y guarda las visitas en `almacenamiento/visitas.json`.
 
 ## Uso
 
@@ -24,7 +24,7 @@ Variables de `.env`:
 docker compose up -d --build
 ```
 
-Levanta solo el API en el puerto 3000, dentro de la red externa `local_network`. El dominio y el HTTPS los resuelve el PaaS. Las visitas quedan en el volumen `datos_visitas`.
+Levanta solo el API en el puerto 3000, dentro de la red externa `local_network`. El dominio y el HTTPS los resuelve el PaaS. Las visitas quedan en el volumen `datos_visitas`, montado en `almacenamiento/`. Los catálogos de `data/` se actualizan en cada despliegue.
 
 ## Rutas
 

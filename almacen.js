@@ -2,7 +2,8 @@ const fs = require('fs');
 const path = require('path');
 
 const CARPETA_DATOS = path.join(__dirname, 'data');
-const ARCHIVO_VISITAS = path.join(CARPETA_DATOS, 'visitas.json');
+// Carpeta aparte: en Docker es un volumen y no debe tapar los catálogos de data/
+const ARCHIVO_VISITAS = path.join(__dirname, 'almacenamiento', 'visitas.json');
 
 function leerJSON(archivo, valorPorDefecto) {
     return new Promise((resolve, reject) => {
