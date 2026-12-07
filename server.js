@@ -98,5 +98,5 @@ app.use((error, peticion, respuesta, siguiente) => {
 });
 
 app.listen(PUERTO, () => {
-    console.log('API escuchando en el puerto ' + PUERTO);
+    console.log('API escuchando en el puerto ' + PUERTO + (process.env.APP_URL ? ' (' + process.env.APP_URL + ')' : ''));
 });
