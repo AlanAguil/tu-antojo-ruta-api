@@ -1,9 +1,9 @@
 [
-  { "sku": "BEB-001", "nombre": "Refresco cola 600 ml", "categoria": "Bebidas", "precioUnitario": 18, "precioMayoreo": 15, "minimoMayoreo": 12, "imagenUrl": "", "stockDisponible": 240 },
-  { "sku": "BEB-002", "nombre": "Agua natural 1 L", "categoria": "Bebidas", "precioUnitario": 12, "precioMayoreo": 9.5, "minimoMayoreo": 12, "imagenUrl": "", "stockDisponible": 300 },
-  { "sku": "BOT-001", "nombre": "Papas fritas 45 g", "categoria": "Botanas", "precioUnitario": 17, "precioMayoreo": 14, "minimoMayoreo": 10, "imagenUrl": "", "stockDisponible": 180 },
-  { "sku": "BOT-002", "nombre": "Cacahuates salados 100 g", "categoria": "Botanas", "precioUnitario": 15, "precioMayoreo": 12, "minimoMayoreo": 10, "imagenUrl": "", "stockDisponible": 120 },
-  { "sku": "DUL-001", "nombre": "Chocolate en barra 40 g", "categoria": "Dulces", "precioUnitario": 14, "precioMayoreo": 11.5, "minimoMayoreo": 20, "imagenUrl": "", "stockDisponible": 400 },
-  { "sku": "ABA-001", "nombre": "Galletas surtidas 400 g", "categoria": "Abarrotes", "precioUnitario": 32, "precioMayoreo": 27, "minimoMayoreo": 6, "imagenUrl": "", "stockDisponible": 90 },
-  { "sku": "ABA-002", "nombre": "Aceite vegetal 900 ml", "categoria": "Abarrotes", "precioUnitario": 48, "precioMayoreo": 43, "minimoMayoreo": 6, "imagenUrl": "", "stockDisponible": 60 }
+  { "sku": "BEB-001", "nombre": "Refresco cola 600 ml", "categoria": "Bebidas", "precioUnitario": 18, "precioMayoreo": 15, "minimoMayoreo": 12, "imagenUrl": "./imagenes/BEB-001.jpg", "stockDisponible": 240 },
+  { "sku": "BEB-002", "nombre": "Agua natural 1 L", "categoria": "Bebidas", "precioUnitario": 12, "precioMayoreo": 9.5, "minimoMayoreo": 12, "imagenUrl": "./imagenes/BEB-002.jpg", "stockDisponible": 300 },
+  { "sku": "BOT-001", "nombre": "Papas fritas 45 g", "categoria": "Botanas", "precioUnitario": 17, "precioMayoreo": 14, "minimoMayoreo": 10, "imagenUrl": "./imagenes/BOT-001.jpg", "stockDisponible": 180 },
+  { "sku": "BOT-002", "nombre": "Cacahuates salados 100 g", "categoria": "Botanas", "precioUnitario": 15, "precioMayoreo": 12, "minimoMayoreo": 10, "imagenUrl": "./imagenes/BOT-002.jpg", "stockDisponible": 120 },
+  { "sku": "DUL-001", "nombre": "Chocolate en barra 40 g", "categoria": "Dulces", "precioUnitario": 14, "precioMayoreo": 11.5, "minimoMayoreo": 20, "imagenUrl": "./imagenes/DUL-001.jpg", "stockDisponible": 400 },
+  { "sku": "ABA-001", "nombre": "Galletas surtidas 400 g", "categoria": "Abarrotes", "precioUnitario": 32, "precioMayoreo": 27, "minimoMayoreo": 6, "imagenUrl": "./imagenes/ABA-001.jpg", "stockDisponible": 90 },
+  { "sku": "ABA-002", "nombre": "Aceite vegetal 900 ml", "categoria": "Abarrotes", "precioUnitario": 48, "precioMayoreo": 43, "minimoMayoreo": 6, "imagenUrl": "./imagenes/ABA-002.jpg", "stockDisponible": 60 }
 ]
