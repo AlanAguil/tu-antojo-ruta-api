@@ -17,7 +17,8 @@ Variables de `.env`:
 | `PORT` | Puerto del API (por defecto 3000) |
 | `CORS_ORIGIN` | Origen permitido (por defecto `*`) |
 | `LIMITE_CUERPO` | Tamaño máximo del JSON (por defecto `8mb`) |
-| `DOMINIO` | Dominio de DuckDNS, lo usa Caddy en Docker |
+| `DOMINIO` | Dominio de DuckDNS, lo usa Traefik en Docker |
+| `ACME_EMAIL` | Correo para el certificado de Let's Encrypt |
 
 ## Docker
 
@@ -25,13 +26,15 @@ Variables de `.env`:
 docker compose up -d --build
 ```
 
-Levanta el API y Caddy, que publica el dominio de `DOMINIO` con HTTPS en los puertos 80 y 443. Las visitas quedan en el volumen `datos-visitas`.
+Levanta el API y Traefik, que publica el dominio de `DOMINIO` con HTTPS (Let's Encrypt) en los puertos 80 y 443. Las visitas quedan en el volumen `datos-visitas`.
 
 ## Rutas
 
+Cada ruta responde con y sin el prefijo `/api` (`/api/productos` y `/productos`).
+
 | Método | Ruta | Descripción |
 | --- | --- | --- |
-| GET | `/` | Estado del servicio |
+| GET | `/` o `/api` | Estado del servicio |
 | GET | `/establecimientos` | Catálogo de tiendas |
 | GET | `/productos` | Catálogo de productos |
 | GET | `/visitas` | Visitas recibidas |

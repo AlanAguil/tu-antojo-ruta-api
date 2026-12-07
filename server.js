@@ -47,23 +47,25 @@ function registrarVisita(visita) {
     });
 }
 
-app.get('/', (peticion, respuesta) => {
+const rutas = express.Router();
+
+rutas.get('/', (peticion, respuesta) => {
     respuesta.json({ servicio: 'tu-antojo-ruta-api', estado: 'activo' });
 });
 
-app.get('/establecimientos', (peticion, respuesta, siguiente) => {
+rutas.get('/establecimientos', (peticion, respuesta, siguiente) => {
     almacen.obtenerEstablecimientos().then((datos) => respuesta.json(datos)).catch(siguiente);
 });
 
-app.get('/productos', (peticion, respuesta, siguiente) => {
+rutas.get('/productos', (peticion, respuesta, siguiente) => {
     almacen.obtenerProductos().then((datos) => respuesta.json(datos)).catch(siguiente);
 });
 
-app.get('/visitas', (peticion, respuesta, siguiente) => {
+rutas.get('/visitas', (peticion, respuesta, siguiente) => {
     almacen.obtenerVisitas().then((datos) => respuesta.json(datos)).catch(siguiente);
 });
 
-app.post('/visitas', (peticion, respuesta, siguiente) => {
+rutas.post('/visitas', (peticion, respuesta, siguiente) => {
     const visita = peticion.body;
     const problema = validarVisita(visita);
     if (problema) {
@@ -82,6 +84,9 @@ app.post('/visitas', (peticion, respuesta, siguiente) => {
         })
         .catch(siguiente);
 });
+
+app.use('/api', rutas);
+app.use('/', rutas);
 
 app.use((peticion, respuesta) => {
     respuesta.status(404).json({ error: 'Ruta no encontrada' });
