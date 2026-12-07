@@ -17,7 +17,6 @@ Variables de `.env`:
 | `PORT` | Puerto del API (por defecto 3000) |
 | `CORS_ORIGIN` | Origen permitido (por defecto `*`) |
 | `LIMITE_CUERPO` | Tamaño máximo del JSON (por defecto `8mb`) |
-| `APP_URL` | URL pública del API (dominio de DuckDNS con https) |
 
 ## Docker
 
