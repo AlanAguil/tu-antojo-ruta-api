@@ -1,0 +1,7 @@
+[
+  { "idTienda": 1, "nombreTienda": "Abarrotes La Esperanza", "propietario": "María López", "direccion": "Av. Universidad 100, Emiliano Zapata, Morelos", "latitudRef": 18.8466, "longitudRef": -99.2012, "limiteCredito": 5000, "activo": true },
+  { "idTienda": 2, "nombreTienda": "Miscelánea Don Pepe", "propietario": "José Ramírez", "direccion": "Calle Hidalgo 25, Temixco, Morelos", "latitudRef": 18.8532, "longitudRef": -99.2335, "limiteCredito": 3000, "activo": true },
+  { "idTienda": 3, "nombreTienda": "Tienda El Sol", "propietario": "Ana Martínez", "direccion": "Av. Morelos 310, Jiutepec, Morelos", "latitudRef": 18.8819, "longitudRef": -99.1783, "limiteCredito": 8000, "activo": true },
+  { "idTienda": 4, "nombreTienda": "Súper Los Pinos", "propietario": "Carlos Hernández", "direccion": "Calle Zapata 58, Cuernavaca, Morelos", "latitudRef": 18.9242, "longitudRef": -99.2216, "limiteCredito": 12000, "activo": true },
+  { "idTienda": 5, "nombreTienda": "Abarrotes Cerrados", "propietario": "Luis Gómez", "direccion": "Calle Juárez 12, Cuernavaca, Morelos", "latitudRef": 18.9187, "longitudRef": -99.2342, "limiteCredito": 0, "activo": false }
+]
