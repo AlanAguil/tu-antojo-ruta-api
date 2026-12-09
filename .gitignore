@@ -1,3 +1,4 @@
 node_modules/
 almacenamiento/visitas.json
 .env
+almacenamiento/visitas.json.tmp

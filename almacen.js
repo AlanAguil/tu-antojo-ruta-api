@@ -25,14 +25,23 @@ function leerJSON(archivo, valorPorDefecto) {
     });
 }
 
+// Se escribe en un archivo temporal y después se renombra: si el proceso se cae a la mitad,
+// el archivo original queda completo
 function escribirJSON(archivo, datos) {
+    const temporal = archivo + '.tmp';
     return new Promise((resolve, reject) => {
-        fs.writeFile(archivo, JSON.stringify(datos, null, 2), 'utf8', (error) => {
+        fs.writeFile(temporal, JSON.stringify(datos, null, 2), 'utf8', (error) => {
             if (error) {
                 reject(error);
                 return;
             }
-            resolve();
+            fs.rename(temporal, archivo, (errorRenombrar) => {
+                if (errorRenombrar) {
+                    reject(errorRenombrar);
+                    return;
+                }
+                resolve();
+            });
         });
     });
 }
